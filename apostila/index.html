@@ -96,8 +96,6 @@
   }
   .btn-ghost:hover{background:rgba(34,195,230,.18);transform:translateY(-1px)}
   .btn svg{flex:none}
-  .header-cta{margin-left:auto;padding:12px 22px;min-height:46px;font-size:.95rem}
-  nav.main + .header-cta{margin-left:8px}
 
   /* ---------- Hero ---------- */
   .hero{padding-top:56px;padding-bottom:30px}
@@ -331,22 +329,6 @@
   .insta:hover{background:rgba(34,195,230,.16)}
   footer p{color:var(--faint);font-size:.92rem;max-width:34rem}
 
-  /* Barra fixa mobile */
-  .mobile-bar{
-    display:none;position:fixed;left:0;right:0;bottom:0;z-index:60;
-    background:rgba(4,16,31,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-    border-top:1px solid var(--line);
-    padding:12px 16px calc(12px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
-    align-items:center;gap:14px;
-    transform:translateY(110%);transition:transform .3s ease;
-  }
-  .mobile-bar.show{transform:translateY(0)}
-  .mobile-bar .mp{line-height:1.15}
-  .mobile-bar .mp s{color:var(--faint);font-size:.82rem;font-weight:600}
-  .mobile-bar .mp b{font-family:"Sora",sans-serif;font-size:1.45rem;display:block}
-  .mobile-bar .mp b small{color:var(--orange-2);font-size:.85rem}
-  .mobile-bar .btn{flex:1;padding:14px 18px}
-
   /* Reveal: conteúdo sempre visível; a classe só marca as seções */
   .reveal{opacity:1}
 
@@ -361,21 +343,18 @@
   }
   @media (max-width:620px){
     .prob-grid,.steps,.cat-grid,.inside-extra{grid-template-columns:1fr}
-    .header-cta{padding:11px 16px;font-size:.88rem}
     .logo-pill img{height:26px}
     .hero-ctas .btn{flex:1 1 100%}
     .price-now{font-size:2.5rem}
     .offer{padding:34px 22px}
     .offer .price-now{font-size:3rem}
-    .mobile-bar{display:flex}
-    body{padding-bottom:92px}
     section{padding-top:42px}
     .safety{flex-direction:column;gap:12px}
   }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     .float-chip{animation:none}
-    .btn,.prob,.cat,.mobile-bar{transition:none}
+    .btn,.prob,.cat{transition:none}
   }
 </style>
 </head>
@@ -393,7 +372,6 @@
       <a href="#amostra">Amostra grátis</a>
       <a href="#faq">Dúvidas</a>
     </nav>
-    <a class="btn btn-buy header-cta" href="https://wa.me/5598985301953?text=Ol%C3%A1!%20Quero%20a%20apostila%20Diagn%C3%B3sticos%20Visuais%20de%20Software%20e%20Hardware%20(100%20diagn%C3%B3sticos)%20por%20R%24%2019%2C90.%20Me%20manda%20a%20chave%20Pix%3F" target="_blank" rel="noopener">Quero a apostila</a>
   </div>
 </header>
 
@@ -763,29 +741,5 @@
   </div>
 </footer>
 
-<div class="mobile-bar">
-  <div class="mp">
-    <s>de R$ 47,00</s>
-    <b><small>R$</small> 19,90</b>
-  </div>
-  <a class="btn btn-buy" href="https://wa.me/5598985301953?text=Ol%C3%A1!%20Quero%20a%20apostila%20Diagn%C3%B3sticos%20Visuais%20de%20Software%20e%20Hardware%20(100%20diagn%C3%B3sticos)%20por%20R%24%2019%2C90.%20Me%20manda%20a%20chave%20Pix%3F" target="_blank" rel="noopener">Quero a apostila</a>
-</div>
-
-<script>
-  // Barra fixa de compra (celular): só aparece depois que os botões do topo saem da tela,
-  // para não cobrir o "Pedir amostra grátis" na primeira tela.
-  (function () {
-    var bar = document.querySelector('.mobile-bar');
-    var ctas = document.querySelector('.hero-ctas');
-    if (!bar || !ctas || !('IntersectionObserver' in window)) {
-      if (bar) bar.classList.add('show');
-      return;
-    }
-    new IntersectionObserver(function (entries) {
-      var e = entries[0];
-      bar.classList.toggle('show', !e.isIntersecting && e.boundingClientRect.top < 0);
-    }).observe(ctas);
-  })();
-</script>
 </body>
 </html>
